@@ -13,9 +13,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#ffffff,#0e0e10);--soft:light-dark(#f6f5f3,#151518);--card:light-dark(#ffffff,#18181b);
---ink:light-dark(#111113,#f1f0ee);--mute:light-dark(#62626a,#a1a1aa);--line:light-dark(#e7e5e1,#2a2a2f);
---acc:light-dark(#ff4a1c,#ff6a40);--acc-soft:light-dark(#fff0eb,#2a1610);--sel:light-dark(#111113,#f1f0ee);--selink:light-dark(#ffffff,#111113)}
+--bg:light-dark(#ffffff,#0a0f1a);--soft:light-dark(#f3f5f9,#111827);--card:light-dark(#ffffff,#141c2e);
+--ink:light-dark(#0b1220,#eef2f8);--mute:light-dark(#5a6478,#9ba7bd);--line:light-dark(#e3e8f0,#243049);
+--acc:light-dark(#1f4fff,#6b8cff);--acc-soft:light-dark(#ebf0ff,#17224a);--sel:light-dark(#0b1220,#eef2f8);--selink:light-dark(#ffffff,#0b1220)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:76px;scroll-behavior:smooth}
@@ -89,6 +89,19 @@ mark{background:none;color:var(--acc)}
 .ev li b{font-weight:600}
 .ev li b.w{color:var(--acc)}
 @media(max-width:520px){.ev li{grid-template-columns:minmax(0,1fr)}.stk{grid-template-columns:minmax(0,1fr) 44px}.gov{width:44px}.ly small{display:none}}
+
+/* at a glance */
+.glance{border:1px solid var(--line);border-radius:20px;background:var(--card);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:hidden;margin-bottom:48px}
+.glance div{padding:18px 20px;border-left:1px solid var(--line)}
+.glance div:first-child,.glance .rs{border-left:0}
+.glance div:nth-child(n+5){border-top:1px solid var(--line)}
+.glance dt{font-size:13px;color:var(--mute);font-weight:500;margin-bottom:4px}
+.glance dd{margin:0;font-weight:600;font-size:15.5px;line-height:1.4}
+.glance .wide{grid-column:span 3}
+.kw{display:flex;flex-wrap:wrap;gap:6px}
+.kw span{font-size:13px;font-weight:500;padding:3px 10px;border-radius:999px;background:var(--acc-soft);color:var(--acc)}
+@media(max-width:860px){.glance{grid-template-columns:repeat(2,minmax(0,1fr))}.glance div{border-left:0;border-top:1px solid var(--line)}.glance div:nth-child(-n+2){border-top:0}.glance div:nth-child(2n){border-left:1px solid var(--line)}.glance .wide{grid-column:1/-1;border-left:0!important}}
+@media(max-width:480px){.glance{grid-template-columns:minmax(0,1fr)}.glance div{border-left:0!important;border-top:1px solid var(--line)!important}.glance div:first-child{border-top:0!important}}
 
 /* now */
 .now{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:0;border-top:1px solid var(--ink)}
@@ -215,6 +228,16 @@ footer a{text-decoration:none}
 
 <section class="band" id="now" style="padding-top:0">
   <div class="wrap">
+    <dl class="glance" aria-label="At a glance">
+      <div><dt>Target role</dt><dd>AI / Data Solutions Architect</dd></div>
+      <div><dt>Location</dt><dd>Munich, Germany</dd></div>
+      <div><dt>Experience</dt><dd>4+ years in AI and cloud platforms (2022 – present)</dd></div>
+      <div><dt>Current</dt><dd>Infineon, Data &amp; AI Architecture · M.Eng. student</dd></div>
+      <div class="rs"><dt>Certifications</dt><dd>Azure AZ-104, AZ-400, AZ-900</dd></div>
+      <div class="wide"><dt>Core skills</dt><dd class="kw"><span>Solution architecture</span><span>Medallion Architecture</span><span>RAG</span><span>Multi-agent AI</span><span>MCP</span><span>LangGraph</span><span>LLM evaluation</span><span>Guardrails</span><span>Azure</span><span>Kubernetes</span><span>Python</span><span>TypeScript</span></dd></div>
+      <div class="rs"><dt>Languages</dt><dd>English C1 (certified)</dd></div>
+      <div class="wide"><dt>Contact</dt><dd><a href="mailto:parth.goswami838@gmail.com">parth.goswami838@gmail.com</a> · <a href="https://www.linkedin.com/in/divinecodes">LinkedIn</a> · <a href="https://github.com/divinecodes1">GitHub</a></dd></div>
+    </dl>
     <div class="now">
       <div><div class="k">Now</div><p>Leading the move from manual Excel extraction to a Medallion data platform with RAG and multi-agent decision support at Infineon.</p></div>
       <div><div class="k">Studying</div><p>M.Eng. Automotive Software Engineering at Deggendorf Institute of Technology. Semester 1 grade 1.6, Computer Vision 1.0.</p></div>
@@ -313,7 +336,7 @@ const tags = a => `<ul class="tags">${a.map(s=>`<li>${esc(s)}</li>`).join("")}</
 
 /* theme */
 const root = document.documentElement, meta = document.querySelector('meta[name="theme-color"]');
-const setTheme = t => { root.dataset.theme = t; meta.content = t === "dark" ? "#0e0e10" : "#ffffff"; try { localStorage.setItem("theme", t) } catch(e) {} };
+const setTheme = t => { root.dataset.theme = t; meta.content = t === "dark" ? "#0a0f1a" : "#ffffff"; try { localStorage.setItem("theme", t) } catch(e) {} };
 setTheme(root.dataset.theme || "light");
 $("tg").addEventListener("click", () => setTheme(root.dataset.theme === "dark" ? "light" : "dark"));
 
