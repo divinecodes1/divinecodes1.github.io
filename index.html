@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>divinecodes1 portfolio</title>
+<meta name="claude:search" content="A developer portfolio page presenting four connected open-source projects for AI-assisted performance testing and incident triage. Visitors see how the projects fit together, what each one does, the measured results, the tech stack, and links to each GitHub repository. Clean white report-style layout with a yellow highlight.">
+<meta name="description" content="Four connected projects for AI-assisted performance testing and incident triage: FrameScope, LogLens MCP, TriageAgent and IssueMemory.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef1f4);--mute:light-dark(#55606b,#a3adb7);--line:light-dark(#dfe3e7,#2a3138);--card:light-dark(#f4f6f8,#171c21);--hi:#ffd84a;--hink:#101418}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{display:flex;gap:20px;align-items:center;justify-content:space-between;padding-block:18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+nav b{font-weight:800}
+nav div{display:flex;gap:18px;flex-wrap:wrap}
+nav div a{text-decoration:none;color:var(--mute);font-weight:500}
+nav div a:hover,nav div a:focus-visible{color:var(--ink)}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0 0 16px;font-weight:800;letter-spacing:-.02em;max-width:18ch}
+h2{font-size:clamp(26px,3.4vw,38px);line-height:1.1;margin:0 0 12px;font-weight:800;letter-spacing:-.01em}
+h3{font-size:20px;margin:0 0 6px;font-weight:700}
+p{margin:0 0 14px;max-width:68ch}
+.lead{font-size:18px;color:var(--mute)}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;font-weight:700;text-decoration:none;border:2px solid var(--ink)}
+.btn.p{background:var(--ink);color:var(--bg)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+
+/* system map */
+.map{display:grid;grid-template-columns:minmax(0,1.1fr) 40px minmax(0,1fr) 40px minmax(0,.8fr);align-items:center;margin-top:36px}
+.col{display:grid;gap:10px}
+.node{display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+a.node:hover{border-color:var(--ink)}
+.node b{display:block;font-size:16px}
+.node span{display:block;font-size:13px;color:var(--mute);line-height:1.4}
+.node.ext{background:transparent;border-style:dashed}
+.agent{background:var(--hi);color:var(--hink);border:0;padding:22px}
+.agent b{font-size:24px}
+.agent span{color:#3a3f44;font-size:14px}
+.arr{text-align:center;font-size:24px;color:var(--mute)}
+.arr::before{content:"→"}
+@media(max-width:760px){.map{grid-template-columns:minmax(0,1fr)}.arr{padding:6px 0}.arr::before{content:"↓"}}
+
+/* figures */
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;border-top:2px solid var(--ink)}
+.fig{padding:20px 20px 20px 0;border-bottom:1px solid var(--line)}
+.fig strong{display:block;font-size:clamp(30px,4vw,44px);line-height:1.05;font-weight:800}
+.fig span{color:var(--mute);font-size:14px}
+
+/* projects */
+.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(20px,4vw,56px);padding-block:40px;border-top:1px solid var(--line)}
+.proj:first-of-type{border-top:0}
+@media(max-width:760px){.proj{grid-template-columns:minmax(0,1fr)}}
+.tag{color:var(--mute);font-weight:500;margin-bottom:14px}
+.stack{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 18px;padding:0;list-style:none}
+.stack li{font-size:13px;padding:4px 10px;border:1px solid var(--line);border-radius:99px}
+ul.pts{margin:0;padding-left:20px}
+ul.pts li{margin-bottom:10px;max-width:68ch}
+.res{margin-top:18px;display:grid;gap:8px}
+.res div{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.res b{font-size:22px;font-weight:800;min-width:5.5ch}
+.res b.k{background:var(--hi);color:var(--hink);padding:0 6px;border-radius:4px}
+.res span{color:var(--mute);font-size:14px}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+.repo{font-weight:700}
+
+/* principles */
+.prin{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;margin-top:24px}
+.prin h3{font-size:18px}
+.prin p{color:var(--mute);font-size:15px}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+
+<header class="band" style="padding-block:0">
+  <nav class="wrap">
+    <b id="who">divinecodes1</b>
+    <div><a href="#projects">Projects</a><a href="#approach">Approach</a><a href="https://github.com/divinecodes1">GitHub</a></div>
+  </nav>
+</header>
+
+<section class="band">
+  <div class="wrap">
+    <h1>AI tooling for performance testing and incident triage</h1>
+    <p class="lead">Four open-source Python projects that work together: detect a performance regression, find the cause in logs and metrics, check whether it is a known issue, and write a root-cause report that a human approves before any ticket is filed.</p>
+    <div class="btns">
+      <a class="btn p" href="#projects">See the projects</a>
+      <a class="btn" href="https://github.com/divinecodes1">GitHub profile</a>
+    </div>
+
+    <div class="map" aria-label="How the four projects connect">
+      <div class="col">
+        <a class="node" href="https://github.com/divinecodes1/framescope"><b>FrameScope</b><span>frametime regressions</span></a>
+        <a class="node" href="https://github.com/divinecodes1/loglens-mcp"><b>LogLens MCP</b><span>log analysis over Loki / Elasticsearch</span></a>
+        <div class="node ext"><b>Prometheus</b><span>metrics</span></div>
+        <a class="node" href="https://github.com/divinecodes1/issue-memory"><b>IssueMemory</b><span>known-issue search</span></a>
+      </div>
+      <div class="arr" aria-hidden="true"></div>
+      <a class="node agent" href="https://github.com/divinecodes1/triage-agent"><b>TriageAgent</b><span>LangGraph agent: gathers evidence, forms root-cause hypotheses, writes the RCA report. Traced in Langfuse.</span></a>
+      <div class="arr" aria-hidden="true"></div>
+      <div class="col">
+        <div class="node ext"><b>Human approval</b><span>graph pauses for a reviewer</span></div>
+        <div class="node ext"><b>GitHub / Jira</b><span>ticket only after approval</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap figs" id="figs"></div>
+  <p class="wrap note">Benchmark and replay figures come from synthetic data generated by the projects themselves.</p>
+</section>
+
+<section class="band" id="projects">
+  <div class="wrap">
+    <h2>Projects</h2>
+    <div id="list"></div>
+  </div>
+</section>
+
+<section class="band" id="approach" style="background:var(--card)">
+  <div class="wrap">
+    <h2>How the projects are built</h2>
+    <div class="prin" id="prin"></div>
+  </div>
+</section>
+
+<footer class="band" style="padding-block:28px">
+  <div class="wrap">
+    <span>Code and full write-ups on <a href="https://github.com/divinecodes1">github.com/divinecodes1</a></span>
+    <span>Python · LLM agents · observability</span>
+  </div>
+</footer>
+
+<script>
+{
+const NAME = "divinecodes1"; // change to your full name
+document.getElementById("who").textContent = NAME;
+
+const figs = [
+  ["4", "connected open-source repos"],
+  ["53", "tests passing, all runnable without an API key"],
+  ["1.5M", "log lines clustered by LogLens (synthetic benchmark)"],
+  ["600", "real DXVK / vkd3d-proton issues indexed by IssueMemory"]
+];
+document.getElementById("figs").innerHTML = figs.map(([n,l]) =>
+  `<div class="fig"><strong>${n}</strong><span>${l}</span></div>`).join("");
+
+const gh = "https://github.com/divinecodes1/";
+const projects = [
+  { name:"TriageAgent", repo:"triage-agent",
+    tag:"Root-cause analysis agent with a human in the loop",
+    stack:["LangGraph","Claude API","Kubernetes (kind)","Chaos Mesh","Prometheus","OpenTelemetry","Langfuse"],
+    pts:[
+      "Gathers evidence from logs, metrics and perf regressions in parallel, forms root-cause hypotheses with structured LLM output, and checks them against known issues.",
+      "Every evidence ID the model cites is checked against what was actually collected. Invented IDs are dropped and listed in the report.",
+      "The graph checkpoints its state and pauses before any ticket. Only an explicit approval with a named reviewer resumes it; anything else counts as a rejection.",
+      "Ships a 50-experiment Chaos Mesh harness (5 services × 5 fault types) that scores top-1 and top-3 accuracy with Wilson intervals."
+    ],
+    res:[["8/8","top-1 root cause after fixing a blame bug, up from 4/8 (synthetic replay)",1],["12/12","on a held-out synthetic seed"]],
+    note:"The synthetic generator turned out to be too easy, so the real accuracy figure will come from the Chaos Mesh runs."
+  },
+  { name:"LogLens MCP", repo:"loglens-mcp",
+    tag:"Log-analysis tools for AI agents, served over MCP",
+    stack:["FastMCP","Drain3","Loki","Elasticsearch","Docker Compose"],
+    pts:[
+      "Six tools: log search, Drain3 error clustering, error timelines, deploy correlation, incident-vs-baseline window diffs, and service listing.",
+      "Uses statistical tests instead of fixed thresholds: exact Poisson tests with Benjamini-Hochberg correction for deploy correlation and window diffs.",
+      "Records which value each Drain3 wildcard stood for, so an agent can tell the failing service from the loudest caller.",
+      "Includes a five-service demo shop with fault injection: DB pool exhaustion, timeouts, bad config, CPU saturation and OOM."
+    ],
+    res:[["6.0 s","to cluster 99,827 error lines out of 1.5M",1],["5/5","deploy-caused incidents flagged, 0 false positives"]],
+    note:"Measured once on a laptop against synthetic logs."
+  },
+  { name:"IssueMemory", repo:"issue-memory",
+    tag:"Known-issue retrieval with an evaluation harness",
+    stack:["rank_bm25","bge embeddings","pgvector","Claude API","FastAPI"],
+    pts:[
+      "Answers one question about a failure report: have we seen this before, and was it fixed? Sources are NVIDIA driver release notes and DXVK / vkd3d-proton GitHub issues.",
+      "Hybrid retrieval: version-aware BM25 plus dense vectors, fused by rank, then reranked by a cross-encoder or Claude.",
+      "The evaluation harness reports recall@k, MRR and nDCG with paired bootstrap CIs, and checks the LLM judge against human labels (Cohen's κ).",
+      "A review UI records thumbs up and down, and those votes are tuned into retrieval on a held-out split. A daily digest goes to Slack."
+    ],
+    res:[["600","real GitHub issues ingested in one run",1]],
+    note:"Retrieval scores will be published once the hand-reviewed golden set is finished."
+  },
+  { name:"FrameScope", repo:"framescope",
+    tag:"Statistically gated frametime regression detection",
+    stack:["pandas","SciPy","FastAPI","TimescaleDB","Next.js","Recharts"],
+    pts:[
+      "Ingests PresentMon and FrameView captures and compares driver versions, game patches and graphics presets.",
+      "A regression alert fires only when a bootstrap CI, a Holm-corrected Mann-Whitney test and a minimum effect size all agree. PELT finds change points across driver versions.",
+      "The change-point penalty was calibrated on data with no real change, which cut the false-alarm rate from 24% to about 5%.",
+      "LLM summaries are schema-validated JSON. Every percentage in a claim is checked against its cited evidence row, and unsupported claims are flagged on the dashboard."
+    ],
+    res:[["~5%","false-alarm rate for change points on pure noise",1]],
+    note:""
+  }
+];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById("list").innerHTML = projects.map(p => `
+  <article class="proj" id="${p.repo}">
+    <div>
+      <h3 style="font-size:clamp(24px,3vw,32px)">${esc(p.name)}</h3>
+      <div class="tag">${esc(p.tag)}</div>
+      <ul class="stack">${p.stack.map(s=>`<li>${esc(s)}</li>`).join("")}</ul>
+      <a class="btn repo" href="${gh+p.repo}">github.com/divinecodes1/${p.repo}</a>
+      <div class="res">${p.res.map(([n,l,k])=>`<div><b class="${k?"k":""}">${esc(n)}</b><span>${esc(l)}</span></div>`).join("")}</div>
+      ${p.note?`<p class="note">${esc(p.note)}</p>`:""}
+    </div>
+    <ul class="pts">${p.pts.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>
+  </article>`).join("");
+
+const prin = [
+  ["Verified, not trusted","LLM output is structured JSON, and every claim or cited ID is checked against the evidence before anyone sees it."],
+  ["Statistics before alerts","Alerts need confidence intervals and multiple-testing corrections to agree, not just a threshold."],
+  ["Humans approve actions","Nothing reaches a ticket tracker without a named reviewer saying yes."],
+  ["Works offline","Every LLM step has a deterministic fallback, so all test suites run in CI without an API key."]
+];
+document.getElementById("prin").innerHTML = prin.map(([h,t]) => `<div><h3>${h}</h3><p>${t}</p></div>`).join("");
+}
+</script>
+</body>
+</html>
