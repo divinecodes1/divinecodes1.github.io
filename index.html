@@ -424,7 +424,7 @@ const cases = [
       ["Decision","Perception, tracking and safety layers run on the car. The cloud is asked only while the car is stopped, through an authenticated gateway, and it never sets speed or steering."],
       ["Trade-off","Cloud advice is slower and only available when stopped. In return the safety case never depends on network latency. A validator rejects late, duplicate or off-list responses."],
       ["Evaluation","Three decision modes compared at junctions: local rules, Azure OpenAI and a custom fusion MLP on Azure ML. Results in progress."]],
-    tags:["Raspberry Pi 5","YOLO11n on IMX500","Azure OpenAI","Azure ML","FastAPI"], link:["View repository",gh("project")] }
+    tags:["Raspberry Pi 5","YOLO11n on IMX500","Azure OpenAI","Azure ML","FastAPI"], link:["View repository",gh("routeguard")] }
 ];
 $("cases").innerHTML = cases.map(c => `
   <article class="case">
@@ -474,7 +474,7 @@ const repos = [
   ["FrameScope","framescope","Statistically gated frametime regression detection with evidence-checked LLM reports.","24% → ~5%","change-point false alarms"],
   ["IssueMemory","issue-memory","Known-issue RAG over NVIDIA release notes and graphics issues, with an evaluation harness.","600","issues ingested"],
   ["Judge the Judge","sixt-hackathon/tree/main/Project_3","Policy-grounded LLM judge, 2nd place at SIXT Hackathon 2026. Live demo linked in the repo.","+23.1 pp","criterion score, 299 dev cases"],
-  ["PiCar OS and RouteGuard","project","Autonomous driving stack on a Raspberry Pi 5 with an AI agent and layered safety at 20 Hz.","20 Hz","safety loop"]
+  ["PiCar OS and RouteGuard","routeguard","Autonomous driving stack on a Raspberry Pi 5 with an AI agent and layered safety at 20 Hz.","20 Hz","safety loop"]
 ];
 $("repos").innerHTML = repos.map(([n,r,d,v,l]) => `
   <a class="repo" href="${gh(r)}"><div><h3>${esc(n)} ↗</h3><p>${esc(d)}</p></div>
