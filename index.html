@@ -473,13 +473,13 @@ const repos = [
   ["LogLens MCP","loglens-mcp","MCP server with six log-analysis tools using statistical tests instead of thresholds.","6 s","99,827 errors clustered, synthetic"],
   ["FrameScope","framescope","Statistically gated frametime regression detection with evidence-checked LLM reports.","24% → ~5%","change-point false alarms"],
   ["IssueMemory","issue-memory","Known-issue RAG over NVIDIA release notes and graphics issues, with an evaluation harness.","600","issues ingested"],
-  ["Judge the Judge","sixt-hackathon/tree/main/Project_3","Policy-grounded LLM judge, 2nd place at SIXT Hackathon 2026. Live demo linked in the repo.","+23.1 pp","criterion score, 299 dev cases"],
+  ["Judge the Judge","judge-the-judge/tree/main/Project_3","Policy-grounded LLM judge, 2nd place at SIXT Hackathon 2026. Live demo linked in the repo.","+23.1 pp","criterion score, 299 dev cases"],
   ["PiCar OS and RouteGuard","routeguard","Autonomous driving stack on a Raspberry Pi 5 with an AI agent and layered safety at 20 Hz.","20 Hz","safety loop"]
 ];
 $("repos").innerHTML = repos.map(([n,r,d,v,l]) => `
   <a class="repo" href="${gh(r)}"><div><h3>${esc(n)} ↗</h3><p>${esc(d)}</p></div>
     <div class="r"><strong class="num">${esc(v)}</strong><span>${esc(l)}</span></div></a>`).join("");
-const more = ["Robotics-Dataset-Standardization-Quality-Pipeline","Kubernetes-Production-Migration","Platform-Analytics-and-Automation","Infrastructure-Capacity-and-Performance-Reporting-Automation","Transfer-and-Conversion-Intelligence-Platform","ai-workflow-migration-kit"];
+const more = ["robotics-dataset-quality","aks-microservices-migration","gitlab-platform-analytics","infra-capacity-reporting","ai-workflow-migration-kit"];
 $("more").innerHTML = more.map(r => `<a href="${gh(r)}">${esc(r.replace(/-/g," "))}</a>`).join("") + `<a href="https://github.com/divinecodes1?tab=repositories"><b>All repositories →</b></a>`;
 
 /* toolkit */
