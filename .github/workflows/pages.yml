@@ -1,0 +1,56 @@
+# Deploys the site to GitHub Pages with every section pre-rendered into the HTML,
+# so search engines and AI crawlers can read it without running JavaScript.
+# index.html stays the only source file; the page script still runs in browsers
+# and re-renders the same content (it only assigns innerHTML), so nothing doubles.
+name: Deploy site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Pre-render index.html with headless Chrome
+        run: |
+          mkdir -p _site
+          rsync -a --exclude .git --exclude .github --exclude _site ./ _site/
+          google-chrome --headless=new --no-sandbox --disable-gpu --virtual-time-budget=5000 \
+            --dump-dom "file://$PWD/index.html" > _site/index.html
+          head -c 20 _site/index.html | grep -qi '<!doctype' || sed -i '1i <!DOCTYPE html>' _site/index.html
+
+      - name: Check that every rendered section has content
+        run: |
+          for id in jobs repos edu sk; do
+            if grep -q "id=\"$id\"></div>" _site/index.html; then
+              echo "::error::section #$id rendered empty"; exit 1
+            fi
+          done
+          echo "rendered size: $(wc -c < _site/index.html) bytes (source: $(wc -c < index.html))"
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
